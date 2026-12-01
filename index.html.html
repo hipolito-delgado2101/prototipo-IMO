@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guía IMO – Paso a Paso</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f5fd;--card:#fff;--navy:#1d3a9a;--navy-d:#12297f;--head:#2447ad;--text:#151a3d;
+  --soft:#dce7fb;--soft-b:#b7cbf2;--red-bg:#fbd2d8;--red-b:#f0a3ad;--line:#c9d3ee;--muted:#46507a;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0e1124;--card:#171b38;--navy:#8fb0ff;--navy-d:#2f55c9;--head:#2447ad;--text:#eaeefd;--soft:#232d5f;--soft-b:#3b4c92;--red-bg:#4a1f2b;--red-b:#8a3b4c;--line:#323c70;--muted:#aeb8e3}
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Nunito","Segoe UI",system-ui,sans-serif;line-height:1.3}
+header.top{text-align:center;padding:28px 16px 6px}
+header.top h1{margin:0;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--navy);font-weight:800}
+header.top p{margin:6px 0 0;color:var(--muted)}
+.grid{max-width:1180px;margin:0 auto;padding:24px 20px 48px;display:grid;grid-template-columns:repeat(3,1fr);gap:36px 44px}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.grid{grid-template-columns:1fr;max-width:420px;gap:44px}}
+
+.phone{position:relative;background:var(--card);border:3px solid var(--navy-d);border-radius:30px;min-height:500px;display:flex;flex-direction:column;overflow:visible;transition:box-shadow .25s}
+.phone.flash{box-shadow:0 0 0 5px var(--soft-b)}
+.phone>.inner{display:flex;flex-direction:column;flex:1;border-radius:27px;overflow:hidden}
+.phone::after{content:"→";position:absolute;right:-40px;top:46%;font-size:2rem;color:var(--navy-d);font-weight:800;line-height:1}
+.phone:nth-child(3)::after,.phone:nth-child(6)::after{content:none}
+@media (max-width:900px){.phone::after{content:none!important}}
+@media (max-width:620px){.phone:not(:last-child)::after{content:"↓"!important;right:auto;left:50%;top:auto;bottom:-42px;transform:translateX(-50%)}}
+
+.status{display:flex;justify-content:space-between;align-items:center;padding:10px 20px 6px;font-weight:800;font-size:.95rem}
+.status svg{height:12px;width:auto}
+.bar{background:var(--head);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;font-size:1.15rem;font-weight:700;border-radius:14px 14px 0 0}
+.bar span{flex:1;text-align:center}
+.bar button{background:none;border:0;color:#fff;font-size:1.4rem;cursor:pointer;width:28px;padding:0}
+.body{padding:16px 18px;flex:1;display:flex;flex-direction:column}
+.center{text-align:center}
+
+button.cta{font:inherit;font-weight:700;font-size:1.15rem;color:#fff;background:var(--navy-d);border:0;border-radius:999px;padding:12px 24px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:auto}
+button.cta:hover{filter:brightness(1.12)}
+:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+
+/* Pantalla 1 */
+.splash .tools{display:flex;justify-content:space-between;padding:4px 18px 0;color:var(--text)}
+.splash .tools svg{width:30px;height:30px}
+.splash .logo{width:200px;margin:2px auto 0;display:block}
+.splash h2{font-size:3rem;margin:0;color:var(--navy);text-align:center;line-height:1;font-weight:800}
+.pill{display:block;margin:10px auto;background:var(--soft);border-radius:14px;padding:4px 22px;font-size:1.6rem;font-weight:700;color:var(--navy);width:max-content}
+.splash p{text-align:center;margin:8px 0 14px;font-size:1.05rem}
+.splash .wave{position:absolute;left:0;right:0;bottom:0;height:70px;z-index:0;border-radius:0 0 27px 27px}
+.splash .body{position:relative;z-index:1}
+
+/* Pantalla 2 */
+.menu h3{margin:0;text-align:center;font-size:1.9rem;font-weight:800}
+.menu .sub{text-align:center;margin:0 0 12px;color:var(--muted)}
+.item{display:flex;align-items:center;gap:14px;background:var(--soft);border:2px solid var(--soft-b);border-radius:16px;padding:10px 14px;margin-bottom:10px;font:inherit;color:var(--text);text-align:left;width:100%;cursor:pointer}
+.item:hover{border-color:var(--navy)}
+.item .ic{width:46px;height:46px;flex:none;display:grid;place-items:center}
+.item b{flex:1;font-weight:600;font-size:1.05rem;line-height:1.15}
+.item i{font-style:normal;font-size:1.6rem;color:var(--navy)}
+.un{width:46px;height:46px;border-radius:50%;background:#1f46c4;color:#fff;font-weight:800;display:grid;place-items:center;font-size:1.05rem}
+.tabs{display:flex;justify-content:space-around;border-top:2px solid var(--line);padding:8px 0 10px;margin-top:auto;font-size:.85rem;font-weight:700;color:var(--navy)}
+.tabs div{display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabs svg{width:26px;height:26px}
+
+/* Pantalla 3 */
+.docs svg.hero{width:210px;display:block;margin:4px auto 6px}
+.docs p.t{text-align:center;font-size:1.2rem;margin:4px 0 12px;font-weight:600}
+.checks{background:var(--soft);border:2px solid var(--soft-b);border-radius:14px;padding:8px 14px;margin-bottom:14px;font-weight:600}
+.checks div{display:flex;align-items:center;gap:10px;padding:4px 0;font-size:1.05rem}
+.ok{width:24px;height:24px;border-radius:50%;background:#2fa84f;color:#fff;display:grid;place-items:center;font-size:.9rem;flex:none}
+
+/* Pantalla 4 */
+.unp .big{background:var(--soft);border:2px solid var(--soft-b);border-radius:14px;text-align:center;font-size:2.4rem;font-weight:800;padding:6px 10px;width:max-content;min-width:60%;color:var(--navy)}
+.unp .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0}
+.unp .lbl{font-size:1.05rem;margin:14px 0 6px}
+.unp .tag{background:var(--soft);border:2px solid var(--soft-b);border-radius:12px;padding:6px 14px;font-size:1.15rem;font-weight:600;width:max-content}
+.unp .diamond{width:130px;flex:none}
+.note{display:flex;align-items:center;gap:12px;background:var(--soft);border:2px solid var(--soft-b);border-radius:12px;padding:10px 12px;margin-top:auto;font-size:1rem;font-weight:600}
+.note b{width:28px;height:28px;border-radius:50%;background:#1f46c4;color:#fff;display:grid;place-items:center;flex:none;font-family:Georgia,serif;font-style:italic}
+
+/* Pantalla 5 */
+.chk label{display:flex;align-items:center;gap:14px;padding:9px 2px;font-size:1.2rem;font-weight:600;cursor:pointer}
+.chk input{appearance:none;-webkit-appearance:none;width:26px;height:26px;border:2.5px solid var(--text);border-radius:6px;background:transparent;flex:none;cursor:pointer;display:grid;place-items:center;margin:0}
+.chk input:checked{background:#2fa84f;border-color:#2fa84f}
+.chk input:checked::after{content:"✓";color:#fff;font-weight:800;font-size:1.05rem}
+.chk input:checked+span{text-decoration:line-through;opacity:.65}
+.chk .count{text-align:center;color:var(--muted);font-weight:700;margin:6px 0 10px}
+
+/* Pantalla 6 */
+.alert .warn{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--red-bg);border:2px solid var(--red-b);border-radius:16px;padding:10px;font-size:1.9rem;font-weight:800}
+.alert .warn svg{width:42px;height:42px}
+.alert .when{text-align:center;font-size:1.2rem;margin:22px 0 8px;font-weight:600}
+.alert .date{display:flex;align-items:center;justify-content:center;gap:12px;font-size:2.2rem;font-weight:800;padding-bottom:18px;border-bottom:3px solid var(--line)}
+.alert .date svg{width:34px;height:34px}
+.alert .tip{display:flex;align-items:center;gap:14px;margin-top:20px;font-size:1.2rem;font-weight:600}
+.alert .tip .ok{width:50px;height:50px;font-size:1.7rem}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--navy-d);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Guía IMO – Paso a Paso</h1>
+  <p>Flujo de la aplicación para la gestión de mercancías peligrosas. Toca los botones para recorrerlo.</p>
+</header>
+
+<main class="grid">
+
+<!-- 1 · Inicio -->
+<section class="phone splash" id="p1" aria-label="Pantalla de inicio"><div class="inner">
+  <div class="status"><span>9:41</span><svg viewBox="0 0 60 12" fill="currentColor" aria-hidden="true"><rect x="0" y="7" width="3" height="5"/><rect x="5" y="5" width="3" height="7"/><rect x="10" y="2" width="3" height="10"/><path d="M22 4a9 9 0 0 1 12 0l-2 2a6 6 0 0 0-8 0zM25 8a5 5 0 0 1 6 0l-3 3z"/><rect x="42" y="2" width="16" height="8" rx="2"/></svg></div>
+  <svg class="wave" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C60 5 110 55 180 30S320 5 400 30V70H0Z" fill="#a9c4f1" opacity=".55"/><path d="M0 48C70 25 130 66 210 46S330 30 400 50V70H0Z" fill="#7ea4e6" opacity=".6"/></svg>
+  <div class="tools">
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-label="Menú"><path d="M4 8h24M4 16h24M4 24h24"/></svg>
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-label="Notificaciones"><path d="M16 4c-5 0-8 4-8 9v6l-3 4h22l-3-4v-6c0-5-3-9-8-9zM13 27h6"/></svg>
+  </div>
+  <div class="body">
+    <svg class="logo" viewBox="0 0 220 190" role="img" aria-label="Barco con señal de peligro sobre un globo">
+      <circle cx="100" cy="95" r="82" fill="#cfe0fa" stroke="#1d3a9a" stroke-width="4"/>
+      <g fill="none" stroke="#1d3a9a" stroke-width="2.5" opacity=".7"><ellipse cx="100" cy="95" rx="38" ry="82"/><path d="M18 95h164M30 55h140M30 135h140M100 13v164"/></g>
+      <g fill="#1d3a9a"><rect x="96" y="52" width="6" height="26"/><rect x="72" y="76" width="46" height="18" rx="2"/><rect x="60" y="94" width="70" height="14"/><path d="M30 110h150l-18 30H55z"/></g>
+      <g fill="#fff" opacity=".85"><rect x="80" y="80" width="8" height="8"/><rect x="94" y="80" width="8" height="8"/><rect x="108" y="80" width="8" height="8"/></g>
+      <path d="M0 140c30-12 60 12 90 0s60-10 90 0" fill="none" stroke="#1d3a9a" stroke-width="4" transform="translate(20 4)"/>
+      <g transform="translate(172 70) rotate(45)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#f6a319" stroke="#12297f" stroke-width="4"/></g>
+      <g fill="#12297f"><rect x="168" y="52" width="8" height="26" rx="3"/><circle cx="172" cy="90" r="5"/></g>
+    </svg>
+    <h2>Guía IMO</h2>
+    <span class="pill">Paso a Paso</span>
+    <p>Tu aliado en la gestión de<br>mercancías peligrosas</p>
+    <button class="cta" data-go="p2">Comenzar <span aria-hidden="true">›</span></button>
+  </div>
+</div></section>
+
+<!-- 2 · Menú -->
+<section class="phone menu" id="p2" aria-label="Menú principal"><div class="inner">
+  <div class="status"><span>9:41</span><svg viewBox="0 0 60 12" fill="currentColor" aria-hidden="true"><rect x="0" y="7" width="3" height="5"/><rect x="5" y="5" width="3" height="7"/><rect x="10" y="2" width="3" height="10"/><path d="M22 4a9 9 0 0 1 12 0l-2 2a6 6 0 0 0-8 0zM25 8a5 5 0 0 1 6 0l-3 3z"/><rect x="42" y="2" width="16" height="8" rx="2"/></svg></div>
+  <div class="bar"><button data-go="p1" aria-label="Volver">‹</button><span>Menú Principal</span><button data-go="p1" aria-label="Inicio">⌂</button></div>
+  <div class="body">
+    <h3>¡Bienvenido!</h3>
+    <p class="sub">¿Qué deseas hacer?</p>
+    <button class="item" data-go="p3"><span class="ic"><svg viewBox="0 0 40 46" width="38" fill="none" stroke="#1d3a9a" stroke-width="3" stroke-linejoin="round"><path d="M6 3h20l10 10v30H6z"/><path d="M26 3v10h10M12 22h18M12 29h18M12 36h12"/></svg></span><b>Documentos<br>(IMO y MSDS)</b><i>›</i></button>
+    <button class="item" data-go="p4"><span class="un">UN</span><b>Número UN</b><i>›</i></button>
+    <button class="item" data-go="p5"><span class="ic"><svg viewBox="0 0 40 46" width="38" fill="none" stroke="#7a3b12" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="7" width="30" height="36" rx="4"/><rect x="14" y="3" width="12" height="8" rx="2" fill="#fff"/><path d="M11 20l3 3 5-6M11 33l3 3 5-6M24 21h7M24 34h7" stroke="#1d3a9a"/></svg></span><b>Checklist<br>de requisitos</b><i>›</i></button>
+    <button class="item" data-go="p6"><span class="ic"><svg viewBox="0 0 40 46" width="38" stroke="#b96d00" stroke-width="2.5" stroke-linejoin="round"><path d="M20 4c-7 0-11 5-11 12v8l-4 6h30l-4-6v-8c0-7-4-12-11-12zM15 36a5 5 0 0 0 10 0z" fill="#f6a319"/></svg></span><b>Alertas y<br>vencimientos</b><i>›</i></button>
+    <div class="tabs">
+      <div><svg viewBox="0 0 26 26" fill="#1d3a9a"><path d="M13 3L2 13h3v9h6v-6h4v6h6v-9h3z"/></svg>Inicio</div>
+      <div><svg viewBox="0 0 26 26" fill="none" stroke="#1d3a9a" stroke-width="2" stroke-linejoin="round"><path d="M13 6C10 4 6 4 3 5v16c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1zM13 6v16"/></svg>Guía</div>
+      <div><svg viewBox="0 0 26 26" fill="none" stroke="#1d3a9a" stroke-width="2"><circle cx="13" cy="13" r="4"/><path d="M13 2v4M13 20v4M2 13h4M20 13h4M5 5l3 3M18 18l3 3M21 5l-3 3M8 18l-3 3"/></svg>Ajustes</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 3 · Documentos -->
+<section class="phone docs" id="p3" aria-label="Documentos"><div class="inner">
+  <div class="status"><span>9:41</span><svg viewBox="0 0 60 12" fill="currentColor" aria-hidden="true"><rect x="0" y="7" width="3" height="5"/><rect x="5" y="5" width="3" height="7"/><rect x="10" y="2" width="3" height="10"/><path d="M22 4a9 9 0 0 1 12 0l-2 2a6 6 0 0 0-8 0zM25 8a5 5 0 0 1 6 0l-3 3z"/><rect x="42" y="2" width="16" height="8" rx="2"/></svg></div>
+  <div class="bar"><button data-go="p2" aria-label="Volver">‹</button><span>Documentos</span><b style="width:28px"></b></div>
+  <div class="body">
+    <svg class="hero" viewBox="0 0 240 190" role="img" aria-label="Documento IMO con escudo de verificación">
+      <rect x="120" y="22" width="94" height="110" rx="6" fill="#dce7fb" stroke="#1d3a9a" stroke-width="3" transform="rotate(6 167 77)"/>
+      <rect x="40" y="26" width="120" height="140" rx="6" fill="#fff" stroke="#1d3a9a" stroke-width="4" transform="rotate(-6 100 96)"/>
+      <text x="62" y="68" font-family="Nunito,sans-serif" font-weight="800" font-size="30" fill="#12297f" transform="rotate(-6 100 96)">IMO</text>
+      <g stroke="#7e9fe0" stroke-width="4" stroke-linecap="round" transform="rotate(-6 100 96)"><path d="M58 88h84M58 104h84M58 120h84M58 136h56"/></g>
+      <path d="M190 90l36 12v34c0 22-18 36-36 42-18-6-36-20-36-42v-34z" fill="#2447ad" stroke="#12297f" stroke-width="3" transform="translate(-8 -20) scale(.95)"/>
+      <path d="M172 112l12 12 22-26" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" transform="translate(-4 4)"/>
+    </svg>
+    <p class="t">Aquí encontrarás la<br>Declaración IMO y la<br>ficha MSDS.</p>
+    <div class="checks"><div><span class="ok">✓</span>Descarga la guía</div><div><span class="ok">✓</span>Verifica tus documentos</div></div>
+    <button class="cta" data-go="p4">Siguiente <span aria-hidden="true">›</span></button>
+  </div>
+</div></section>
+
+<!-- 4 · Número UN -->
+<section class="phone unp" id="p4" aria-label="Número UN"><div class="inner">
+  <div class="bar"><button data-go="p2" aria-label="Volver">‹</button><span>Número UN</span><b style="width:28px"></b></div>
+  <div class="body">
+    <div class="row">
+      <div><div class="big">UN 1993</div><div class="lbl">Corresponde a:</div><div class="tag">Líquido inflamable</div></div>
+    </div>
+    <svg class="diamond" viewBox="0 0 130 130" role="img" aria-label="Símbolo de líquido inflamable" style="align-self:center;margin:6px 0 10px">
+      <rect x="22" y="22" width="86" height="86" rx="6" transform="rotate(45 65 65)" fill="#fff" stroke="#d8323c" stroke-width="7"/>
+      <path d="M66 28c4 14 20 22 20 42a20 20 0 0 1-40 0c0-8 4-13 8-18 1 6 4 9 7 10-2-14 0-24 5-34z" fill="#1a1a3a"/>
+      <path d="M40 94h50" stroke="#1a1a3a" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+    <div class="note"><b>i</b>Consulta siempre<br>la clasificación correcta.</div>
+  </div>
+</div></section>
+
+<!-- 5 · Checklist -->
+<section class="phone chk" id="p5" aria-label="Checklist"><div class="inner">
+  <div class="bar"><button data-go="p2" aria-label="Volver">‹</button><span>Checklist</span><b style="width:28px"></b></div>
+  <div class="body">
+    <label><input type="checkbox"><span>Contar con Declaración IMO</span></label>
+    <label><input type="checkbox"><span>Adjuntar ficha MSDS</span></label>
+    <label><input type="checkbox"><span>Verificar clasificación UN</span></label>
+    <label><input type="checkbox"><span>Revisar permisos</span></label>
+    <label><input type="checkbox"><span>Confirmar fechas</span></label>
+    <div class="count" id="count">0 de 5 completados</div>
+    <button class="cta" id="save" style="width:70%;margin-inline:auto">Guardar</button>
+  </div>
+</div></section>
+
+<!-- 6 · Alertas -->
+<section class="phone alert" id="p6" aria-label="Alertas"><div class="inner">
+  <div class="bar"><button data-go="p2" aria-label="Volver">‹</button><span>Alertas</span><b style="width:28px"></b></div>
+  <div class="body">
+    <div class="warn"><svg viewBox="0 0 40 46" stroke="#a3121f" stroke-width="2.5" stroke-linejoin="round"><path d="M20 4c-7 0-11 5-11 12v8l-4 6h30l-4-6v-8c0-7-4-12-11-12zM15 36a5 5 0 0 0 10 0z" fill="#d8323c"/></svg>Atención</div>
+    <div class="when">Tu permiso IMO vence el:</div>
+    <div class="date"><svg viewBox="0 0 36 36" fill="none" stroke="#1d3a9a" stroke-width="2.5" stroke-linejoin="round"><rect x="3" y="6" width="30" height="27" rx="4"/><path d="M3 14h30M10 3v6M26 3v6M9 20h4M16 20h4M23 20h4M9 26h4M16 26h4M23 26h4"/></svg>30/12/2026</div>
+    <div class="tip"><span class="ok">✓</span><span>Mantente al día<br>para evitar multas y retrasos.</span></div>
+  </div>
+</div></section>
+
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(function(){e.classList.remove('show')},2200)}
+document.querySelectorAll('[data-go]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var p=document.getElementById(b.dataset.go);if(!p)return;
+    p.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});
+    p.classList.add('flash');setTimeout(function(){p.classList.remove('flash')},1200);
+  });
+});
+var boxes=document.querySelectorAll('.chk input');
+function upd(){var n=0;boxes.forEach(function(c){if(c.checked)n++});document.getElementById('count').textContent=n+' de '+boxes.length+' completados';return n}
+boxes.forEach(function(c){c.addEventListener('change',upd)});
+document.getElementById('save').addEventListener('click',function(){var n=upd();toast(n===boxes.length?'Checklist completo y guardado':'Checklist guardado: '+n+' de '+boxes.length)});
+</script>
+</body>
+</html>
